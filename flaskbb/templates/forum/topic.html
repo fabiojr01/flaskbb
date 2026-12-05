@@ -27,6 +27,12 @@
     <div class="card topic">
         <div class="card-header topic-header">
             <a href="{{ topic.url }}">{{ topic.title }}</a>
+            {% if topic.first_post %}
+                {% set read_time = topic.first_post.content|reading_time %}
+                <span class="badge bg-secondary ms-2" title="Tempo estimado de leitura">
+                    ⏱️ {{ read_time }} min de leitura
+                </span>
+            {% endif %}
         </div>
         <div class="card-body topic-body">
             {% for post, user in posts.items %}
