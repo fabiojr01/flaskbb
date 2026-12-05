@@ -75,6 +75,7 @@ from flaskbb.utils.helpers import (
     time_since,
     time_utcnow,
     topic_is_unread,
+    estimate_reading_time,
 )
 from flaskbb.utils.proxies import current_user
 
@@ -337,6 +338,7 @@ def configure_template_filters(app: Flask):
     filters: dict[str, Callable[..., Any]] = {}
 
     filters["crop_title"] = crop_title
+    filters["reading_time"] = estimate_reading_time
     filters["format_date"] = format_date
     filters["format_time"] = format_time
     filters["format_datetime"] = format_datetime

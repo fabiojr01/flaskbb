@@ -11,6 +11,7 @@ A few helpers that are used by flaskbb
 import ast
 import itertools
 import logging
+import math
 import operator
 import os
 import re
@@ -873,3 +874,21 @@ class FlashAndRedirect:
     def __call__(self, *a: Any, **k: Any):
         flash(self._message, self._level)
         return redirect(self._endpoint(*a, **k))
+
+
+
+def estimate_reading_time(text, words_per_minute=200):
+    if not text:
+        return 1
+
+    clean_text = re.sub(r"```[\s\S]*?```", " ", text)
+    clean_text = re.sub(r"`[^`]*`", " ", clean_text)
+    clean_text = re.sub(r"!\[[^\]]*\]\([^\)]*\)", " ", clean_text)
+    clean_text = re.sub(r"\[([^\]]+)\]\([^\)]*\)", r"\1", clean_text)
+    clean_text = re.sub(r"[#*_~>|-]+", " ", clean_text)
+
+    words = re.findall(r"\b\w+\b", clean_text)
+    if not words:
+        return 1
+
+    return max(1, math.ceil(len(words) / words_per_minute))
